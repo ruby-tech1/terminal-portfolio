@@ -1,14 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageLayout } from "@/components/PageLayout";
 
-const RESUME_URL = "/reuben-alabi-resume.pdf";
+const RESUME_DOCUMENT_URL =
+  "https://docs.google.com/document/d/1XDvuvVRIdY_wI0nTs_5brTyFTBd8Sv3DKiMGOkQB3OI";
 
 export const Route = createFileRoute("/resume")({
   head: () => ({
     meta: [
-      { name: "description", content: "Resume of Reuben Alabi, fullstack software engineer." },
+      {
+        name: "description",
+        content: "Resume of Reuben Alabi, Software and Applied AI Engineer.",
+      },
       { property: "og:title", content: "/resume — Reuben Alabi" },
-      { property: "og:description", content: "Resume — fullstack software engineer." },
+      {
+        property: "og:description",
+        content: "Resume of Reuben Alabi, Software and Applied AI Engineer.",
+      },
     ],
   }),
   component: Resume,
@@ -20,28 +27,18 @@ function Resume() {
       <div className="flex items-baseline justify-between gap-4 flex-wrap">
         <h2 className="font-serif text-3xl text-foreground">/resume</h2>
         <a
-          href={RESUME_URL}
-          download
+          href={`${RESUME_DOCUMENT_URL}/export?format=pdf`}
           className="font-mono text-sm text-[color:var(--accent)] underline underline-offset-4"
         >
-          ↓ download.pdf
+          <span aria-hidden="true">↓ </span>Download resume PDF
         </a>
       </div>
-      <p className="text-muted-foreground text-sm">
-        Inline preview below. Open in a new tab if your browser blocks the embed.
-      </p>
       <div className="border border-border bg-muted h-[80vh] mt-4">
-        <object
-          data={RESUME_URL}
-          type="application/pdf"
+        <iframe
+          src={`${RESUME_DOCUMENT_URL}/preview`}
           className="w-full h-full"
-        >
-          <iframe
-            src={RESUME_URL}
-            className="w-full h-full"
-            title="Reuben Alabi resume"
-          />
-        </object>
+          title="Reuben Alabi résumé preview"
+        />
       </div>
     </PageLayout>
   );

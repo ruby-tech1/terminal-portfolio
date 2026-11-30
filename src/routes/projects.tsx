@@ -7,7 +7,7 @@ export const Route = createFileRoute("/projects")({
       {
         name: "description",
         content:
-          "Things I've built: Drifto, an event management and ticketing platform, and Role AI, a role-aware AI assistant for software engineering teams.",
+          "Projects by Reuben Alabi include Drifto, an event ticketing platform, and Role AI, an AI agent for software teams.",
       },
       { property: "og:title", content: "/projects — Reuben Alabi" },
       { property: "og:description", content: "Things I've built." },
@@ -23,8 +23,7 @@ type ProjectLink = {
 
 type Project = {
   name: string;
-  tagline: string;
-  bullets: string[];
+  description: string;
   tags: string[];
   links: ProjectLink[];
 };
@@ -32,28 +31,17 @@ type Project = {
 const projects: Project[] = [
   {
     name: "Drifto",
-    tagline:
-      "Event management and ticketing, live in production. I co-founded it and built every layer of the backend.",
-    bullets: [
-      "Spring Boot backend on AWS powering web, iOS and Android clients — event management, authentication and Paystack payments for 500+ users at ~95% ticket fulfillment.",
-      "Payment pipeline with idempotent webhooks and async processing, preventing duplicate charges; ~700ms average responses under live-event spikes at 99.5% API uptime.",
-      "End-to-end ownership: database schema, RESTful APIs, payment infrastructure and security — from empty repo to live, revenue-generating product.",
-    ],
+    description:
+      "An event management and ticketing platform for web, iOS, and Android. I co-founded Drifto and built the backend that supported events with over 500 attendees while keeping API latency below 800 ms.",
     tags: ["Spring Boot", "AWS", "Next.js", "React", "Paystack", "PostgreSQL"],
     links: [{ label: "drifto.app", href: "https://www.drifto.app" }],
   },
   {
     name: "Role AI",
-    tagline:
-      "An AI assistant that adapts to your role on an engineering team — requirements, design, or analysis.",
-    bullets: [
-      "FastAPI backend routing role-specific AI responses for project managers, developers and security engineers.",
-      "PostgreSQL + pgvector retrieval over project files, chat history and generated design artifacts — with design-decision logging, approval tracking and LLM context injection.",
-      "Architectural discussions rendered live — flowcharts, UML and ERDs drawn via Mermaid as you talk — with decision tracking built in.",
-      "Next.js App Router frontend in TypeScript and Tailwind CSS, with Google OAuth and custom JWT auth.",
-    ],
+    description:
+      "An AI agent that tailors its answers to project managers, developers, and security engineers. It uses context from project files and conversations to help teams visualize designs, log decisions, and track approvals.",
     tags: ["FastAPI", "PostgreSQL", "pgvector", "Next.js", "TypeScript", "Mermaid"],
-    links: [{ label: "live demo", href: "https://role-ai-frontend.vercel.app" }],
+    links: [{ label: "Role AI demo", href: "https://role-ai-frontend.vercel.app" }],
   },
 ];
 
@@ -80,7 +68,7 @@ function Projects() {
           </Link>
           .
         </p>
-        <ul className="space-y-8 pt-4">
+        <ul className="space-y-6 pt-4">
           {projects.map((p, idx) => {
             const delay = idx * 80;
             return (
@@ -115,15 +103,12 @@ function Projects() {
                   <div className="flex items-baseline gap-3 flex-wrap">
                     <h3 className="font-mono text-[color:var(--accent)] text-base">{p.name}</h3>
                   </div>
-                  <p className="text-sm text-muted-foreground">{p.tagline}</p>
-                  <ul className="list-disc pl-5 space-y-1 marker:text-muted-foreground text-foreground text-sm">
-                    {p.bullets.map((b, i) => (
-                      <li key={i}>{b}</li>
-                    ))}
-                  </ul>
+                  <p className="text-sm text-muted-foreground">{p.description}</p>
                   <div className="flex flex-wrap gap-2 pt-1">
                     {p.tags.map((t) => (
-                      <span key={t} className="tag-chip font-mono">{t}</span>
+                      <span key={t} className="tag-chip font-mono">
+                        {t}
+                      </span>
                     ))}
                   </div>
                 </div>

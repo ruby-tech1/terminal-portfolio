@@ -8,12 +8,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Backend engineer building reliable, scalable systems in Java and Spring Boot, paired with React frontends. Head Engineer at Glass Finance, co-founder of Drifto.",
+          "Reuben Alabi is a Software and Applied AI Engineer focused on scalable systems and agentic workflows.",
       },
-      { property: "og:title", content: "Reuben Alabi — Backend Engineer" },
+      { property: "og:title", content: "Reuben Alabi — Software and Applied AI Engineer" },
       {
         property: "og:description",
-        content: "Backend engineer building reliable, scalable full-stack systems.",
+        content: "Scalable systems, applied AI, and agentic workflows by Reuben Alabi.",
       },
     ],
   }),
@@ -33,46 +33,34 @@ function Home() {
         </div>
 
         <p className="text-foreground text-lg page-enter stagger-1">
-          <Typewriter text="Backend Engineer. Full-Stack Systems." />
+          <Typewriter text="Software and Applied AI Engineer" />
         </p>
 
         <p className="text-foreground page-enter stagger-2">
-          I'm Reuben. I live mostly on the backend — Java, Spring Boot, NestJS — but I ship the
-          whole stack when the product needs it. Right now I'm Head Engineer at Glass Finance, a
-          community finance layer, driving architecture and deployment from concept to production. I
-          also co-founded{" "}
-          <a
-            href="https://www.drifto.app"
-            target="_blank"
-            rel="noreferrer"
-            className="accent-link"
-          >
-            Drifto
-          </a>
-          , an event platform whose entire backend I designed and built.
+          I'm Reuben, Founding Engineer and Technical Lead at Glass Finance, a community finance
+          platform. I work in Java, TypeScript, and Python.
         </p>
 
         <p className="text-foreground page-enter stagger-3">
-          I've done this for startups and for government-scale systems alike: payments
-          infrastructure, tax processing, property verification, real-time data — the unglamorous
-          machinery that has to work every time.
+          I take products from architecture to production, with a focus on scalable systems, applied
+          AI, and agentic workflows.
         </p>
 
-        <p className="pt-4 text-foreground page-enter stagger-4">Some of the stuff I made:</p>
-        <ul className="list-disc pl-6 space-y-2 marker:text-muted-foreground page-enter stagger-5">
+        <h2 className="pt-4 text-foreground page-enter stagger-4">Selected projects</h2>
+        <ul className="list-disc pl-6 space-y-3 marker:text-muted-foreground page-enter stagger-5">
           <li>
-            <span className="font-mono text-[color:var(--accent)]">Drifto</span>
-            <span className="text-foreground">
-              : event management and ticketing — idempotent payments, auth, 500+ users, live and
-              revenue-generating.
-            </span>
+            <h3 className="font-mono text-[color:var(--accent)]">Drifto</h3>
+            <p>
+              Drifto is an event management and ticketing platform. I built the backend that
+              supported events with over 500 attendees and prevented duplicate payments.
+            </p>
           </li>
           <li>
-            <span className="font-mono text-[color:var(--accent)]">Role_AI</span>
-            <span className="text-foreground">
-              : an AI assistant that adapts to your role on an engineering team — chat with live
-              UML, ERD and flowchart rendering.
-            </span>
+            <h3 className="font-mono text-[color:var(--accent)]">Role AI</h3>
+            <p>
+              An AI agent that tailors its answers to each role on a software team. It helps teams
+              visualize designs and track decisions and approvals.
+            </p>
           </li>
         </ul>
 

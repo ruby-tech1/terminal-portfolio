@@ -7,12 +7,12 @@ export const Route = createFileRoute("/experience")({
       {
         name: "description",
         content:
-          "Work experience: Head Engineer at Glass Finance, Co-founder & Backend Engineer at Drifto, Backend Engineer at Luxnet and CSDC Solutions, Software Engineer at CSG Development and Stalwart Crest.",
+          "Reuben Alabi's software and applied AI engineering work across community finance, grant review, ticketing, and property verification.",
       },
       { property: "og:title", content: "/experience — Reuben Alabi" },
       {
         property: "og:description",
-        content: "Work experience across backend and full-stack engineering roles.",
+        content: "Work experience across backend, full-stack, and applied AI engineering.",
       },
     ],
   }),
@@ -30,29 +30,15 @@ type Role = {
 
 const roles: Role[] = [
   {
-    title: "Head Engineer, Platform & Backend Architecture",
+    title: "Founding Engineer & Technical Lead",
     company: "Glass Finance (Remote)",
     period: "May 2026 — Present",
     isLive: true,
     bullets: [
-      "Shaped the technical direction for a community finance layer — requirements, architecture and deployment from concept to production.",
-      "Architected and shipped the backend: 173 REST endpoints across 16 domains in Java and Spring Boot.",
-      "Built an obligation engine that auto-computes member dues across 4 collection types, posting to a double-entry ledger.",
-      "Advise the founding team on technical feasibility and architecture trade-offs shaping product decisions.",
+      "Shipped a Java and Spring Boot backend spanning 20 domains, including an engine that calculates member dues and posts them to a double-entry ledger.",
+      "Built an AI-powered spreadsheet import service and reduced token usage by 50% by separating parsing from processing and routing retries across models.",
     ],
     tags: ["Java", "Spring Boot", "Fintech", "Architecture"],
-  },
-  {
-    title: "Backend Engineer & Co-founder",
-    company: "Drifto",
-    period: "Jul 2025 — Present",
-    isLive: true,
-    bullets: [
-      "Sole backend engineer: architected and shipped the entire Spring Boot backend on AWS, powering web, iOS and Android clients for 500+ users at ~95% ticket fulfillment.",
-      "Built a payment pipeline with idempotent webhooks and async processing, preventing duplicate charges across every transaction.",
-      "Sustained ~700ms average API responses under live-event traffic spikes — holding 99.5% API uptime — using caching and asynchronous event handling.",
-    ],
-    tags: ["Spring Boot", "AWS", "Next.js", "Paystack", "PostgreSQL"],
   },
   {
     title: "Backend Engineer (Part-time)",
@@ -71,33 +57,40 @@ const roles: Role[] = [
     company: "CSG Development — Resov (Remote)",
     period: "Jan 2026 — Jun 2026",
     bullets: [
-      "Designed and built the backend foundation — 161 REST endpoints across 9 domains in Spring Boot / Java 21, secured with JWT, OAuth2 and permission-based access.",
-      "Built a RabbitMQ event-driven layer with per-workflow retry and dead-letter queues, keeping email, payment and audit processing resilient to downstream failures.",
-      "Built audit infrastructure tracking every user action and state change, powering activity and admin reports.",
+      "Built the Java 21 and Spring Boot backend with 161 endpoints across 10 domains and permission-based access.",
+      "Built an asynchronous LLM workflow that uses multiple models to give donors advisory scores and rankings for grant proposals.",
     ],
     tags: ["Java 21", "Spring Boot", "RabbitMQ", "OAuth2"],
+  },
+  {
+    title: "Founding Engineer & Co-founder",
+    company: "Drifto",
+    period: "Jul 2025 — Jun 2026",
+    bullets: [
+      "Built the Spring Boot backend on AWS for web, iOS, and Android. It supported events with over 500 attendees and kept API latency below 800 ms.",
+      "Built a payment pipeline with idempotent webhooks and asynchronous processing to prevent duplicate charges.",
+    ],
+    tags: ["Spring Boot", "AWS", "Next.js", "Paystack", "PostgreSQL"],
+  },
+  {
+    title: "Software Engineer",
+    company: "Stalwart Crest (Remote)",
+    period: "Jun 2023 — Jun 2026",
+    bullets: [
+      "Shipped full-stack features across 3 client projects using React, Next.js, Java, and Spring Boot.",
+      "Integrated more than 10 third-party services and built access controls, audit trails, and data residency controls aligned with NDPR and GDPR.",
+    ],
+    tags: ["React", "Next.js", "Java", "Spring Boot", "Compliance"],
   },
   {
     title: "Backend Engineer",
     company: "CSDC Solutions (Hybrid)",
     period: "Jan 2025 — Jun 2025",
     bullets: [
-      "Shipped features and fixed 10+ critical defects in a Java government tax revenue system across large-scale deployments.",
-      "Diagnosed performance bottlenecks and cut processing latency on key transactions, restoring reliability under regulatory requirements.",
-      "Built real-time user-facing modules for a Lagos State tourism platform in Spring Boot, integrating live data feeds.",
+      "Fixed more than 10 critical defects and reduced processing latency on key transactions in a government tax revenue system.",
+      "Built Spring Boot modules for a Lagos State tourism platform that used live data feeds.",
     ],
     tags: ["Java", "Spring Boot", "Compliance", "Realtime"],
-  },
-  {
-    title: "Software Engineer (Part-time)",
-    company: "Stalwart Crest (Remote)",
-    period: "Sep 2023 — Jun 2026",
-    bullets: [
-      "Delivered full-stack features across 3 client projects, building React/Next.js frontends backed by Java/Spring Boot services.",
-      "Built compliance and data controls — access control, audit trails, privacy — aligned with NDPR/GDPR data-residency rules.",
-      "Shaped API architecture and integrated 10+ third-party services, improving reliability across client deployments.",
-    ],
-    tags: ["React", "Next.js", "Java", "Spring Boot", "Compliance"],
   },
 ];
 
@@ -119,7 +112,7 @@ function Experience() {
         <h2 className="font-serif text-3xl text-foreground">/experience</h2>
         <p className="text-muted-foreground text-sm">Where I've worked. Current roles first.</p>
 
-        <ul className="timeline-list space-y-8 pt-4">
+        <ul className="timeline-list space-y-6 pt-4">
           {roles.map((r, idx) => {
             const delay = idx * 70;
             return (
@@ -151,7 +144,9 @@ function Experience() {
                 <div className="ide-card-body space-y-3">
                   <div className="flex items-start justify-between gap-3 flex-wrap">
                     <h3 className="font-mono text-[color:var(--accent)] text-sm">{r.company}</h3>
-                    <span className="text-xs text-muted-foreground font-mono sm:hidden">{r.period}</span>
+                    <span className="text-xs text-muted-foreground font-mono sm:hidden">
+                      {r.period}
+                    </span>
                   </div>
                   <p className="text-sm text-muted-foreground">{r.title}</p>
                   <ul className="list-disc pl-5 space-y-1 marker:text-muted-foreground text-foreground text-sm">
@@ -161,7 +156,9 @@ function Experience() {
                   </ul>
                   <div className="flex flex-wrap gap-2 pt-1">
                     {r.tags.map((t) => (
-                      <span key={t} className="tag-chip font-mono">{t}</span>
+                      <span key={t} className="tag-chip font-mono">
+                        {t}
+                      </span>
                     ))}
                   </div>
                 </div>

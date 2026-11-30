@@ -6,13 +6,12 @@ export const Route = createFileRoute("/about")({
     meta: [
       {
         name: "description",
-        content:
-          "About Reuben Alabi: backend engineer, Head Engineer at Glass Finance, co-founder of Drifto, based in Lagos, Nigeria.",
+        content: "About Reuben Alabi, a Software and Applied AI Engineer based in Lagos, Nigeria.",
       },
       { property: "og:title", content: "/about — Reuben Alabi" },
       {
         property: "og:description",
-        content: "Backend engineer, Head Engineer at Glass Finance, co-founder of Drifto.",
+        content: "Software and Applied AI Engineer based in Lagos, Nigeria.",
       },
     ],
   }),
@@ -61,34 +60,25 @@ function About() {
         <h2 className="font-serif text-3xl text-foreground">/about</h2>
 
         <p className="page-enter stagger-1">
-          I'm Reuben Alabi — a software engineer based in Lagos, Nigeria. Curious by default,
-          adventurous by choice.
+          I'm Reuben Alabi, a Software and Applied AI Engineer based in Lagos, Nigeria.
         </p>
         <p className="page-enter stagger-2">
-          I specialize in building secure, scalable systems across the entire stack. While my deepest
-          roots are in backend architecture—engineering systems & services with Java, Spring Boot,
-          TypeScript, and NestJS, I'm not precious about the boundary. From designing systems, data schemas,
-          queues, message brokers, and event streaming, to provisioning, optimizing and securing cloud
-          infrastructure and crafting responsive React and Next.js frontends, I own the product
-          from concept to production.
+          I build scalable backend systems and AI-powered applications in Java, TypeScript, and
+          Python. My work spans APIs, databases, event-driven services, and agentic workflows. I
+          also build React and Next.js frontends and deploy software on AWS and GCP.
         </p>
         <p className="page-enter stagger-3">
-          These days that means{" "}
-          <span className="text-[color:var(--accent)] font-mono">Glass Finance</span>, a community
-          finance layer where I'm Head Engineer — I shaped the architecture and shipped a Spring Boot
-          backend of 173 REST endpoints across 16 domains, including an obligation collections engine
-          for members dues. It also means{" "}
-          <span className="text-[color:var(--accent)] font-mono">Drifto</span>, an event platform I
-          co-founded: as the sole backend engineer I took it from an empty repo to a live,
-          revenue-generating product on AWS — idempotent payments, authentication and event management
-          for 500+ users.
+          At <span className="text-[color:var(--accent)] font-mono">Glass Finance</span>, I'm the
+          Founding Engineer and Technical Lead. I built an AI-powered spreadsheet import service and
+          cut its token usage by 50%. At Resov, I built an LLM workflow that gives donors advisory
+          scores and rankings for grant proposals.
         </p>
         <p className="page-enter stagger-4">
-          Along the way I've built Verrify, a property allocation and verification platform with
-          PostGIS geospatial search, at Luxnet; the backend foundation for Resov at CSG Development;
-          features for a government tax revenue system and a Lagos State tourism platform at CSDC
-          Solutions; and full-stack client work with NDPR/GDPR-aligned compliance controls at Stalwart
-          Crest.
+          I co-founded <span className="text-[color:var(--accent)] font-mono">Drifto</span> and
+          built the ticketing backend that supported events with over 500 attendees. I also built
+          geospatial property search for Verrify at Luxnet, worked on government tax and tourism
+          systems at CSDC Solutions, and shipped full-stack features and data compliance controls at
+          Stalwart Crest.
         </p>
         <p className="page-enter stagger-5">
           What I care about: correctness, security, and keeping systems simple enough to reason about
